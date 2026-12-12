@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "Outlet": {
+      "title": "Outlet",
+      "description": "Profil dan konfigurasi pajak/layanan outlet usaha",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 250 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "taxRate": { "type": "number" },
+        "serviceChargeRate": { "type": "number" },
+        "receiptFooter": { "type": "string", "maxLength": 200 },
+        "orderCounter": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "taxRate", "serviceChargeRate", "orderCounter", "createdAt", "updatedAt"]
+    },
+    "Ingredient": {
+      "title": "Ingredient",
+      "description": "Bahan baku dan barang inventori yang digunakan dalam resep menu atau stok gudang",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "costPerUnit": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "sku", "name", "category", "unit", "stock", "minStock", "costPerUnit", "createdAt", "updatedAt"]
+    },
+    "MenuProduct": {
+      "title": "MenuProduct",
+      "description": "Produk makanan atau minuman pada kasir beserta komposisi resep bahan baku (BOM)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "price": { "type": "number" },
+        "prepMinutes": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "recipe": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "sku", "name", "category", "price", "prepMinutes", "isActive", "recipe", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pesanan POS yang langsung terhubung ke Kitchen Display System (KDS)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "orderType": { "type": "string", "enum": ["dine_in", "takeaway", "delivery"] },
+        "tableOrCustomer": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cashierName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 250 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "serviceChargeAmount": { "type": "number" },
+        "total": { "type": "number" },
+        "totalCogs": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["tunai", "qris", "debit", "transfer"] },
+        "amountPaid": { "type": "number" },
+        "changeAmount": { "type": "number" },
+        "kdsStatus": { "type": "string", "enum": ["pending", "preparing", "ready", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "orderNumber", "orderType", "tableOrCustomer", "cashierName", "notes", "items", "subtotal", "discount", "taxAmount", "serviceChargeAmount", "total", "totalCogs", "paymentMethod", "amountPaid", "changeAmount", "kdsStatus", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Catatan kartu stok untuk setiap pergerakan barang (restock, pemotongan POS, penyesuaian)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ingredientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ingredientName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "type": { "type": "string", "enum": ["restock", "sale_deduction", "adjustment_in", "adjustment_out", "waste"] },
+        "quantityDelta": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 250 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ingredientId", "ingredientName", "unit", "type", "quantityDelta", "balanceAfter", "unitCost", "totalCost", "referenceId", "note", "createdAt"]
+    },
+    "FinanceEntry": {
+      "title": "FinanceEntry",
+      "description": "Jurnal transaksi keuangan (pemasukan penjualan POS dan biaya operasional/restock)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "amount": { "type": "number" },
+        "cogsAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "entryDate": { "type": "string", "minLength": 10, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "category", "description", "amount", "cogsAmount", "paymentMethod", "referenceId", "entryDate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/outlets/{outletId}": {
+      "schema": { "$ref": "#/entities/Outlet" },
+      "description": "Dokumen induk konfigurasi outlet milik pengguna"
+    },
+    "/outlets/{outletId}/ingredients/{ingredientId}": {
+      "schema": { "$ref": "#/entities/Ingredient" },
+      "description": "Koleksi bahan baku dan stok barang per outlet"
+    },
+    "/outlets/{outletId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/MenuProduct" },
+      "description": "Koleksi produk menu beserta resep BOM per outlet"
+    },
+    "/outlets/{outletId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Koleksi pesanan POS dan status KDS per outlet"
+    },
+    "/outlets/{outletId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Koleksi kartu riwayat mutasi stok bahan baku per outlet"
+    },
+    "/outlets/{outletId}/financeEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/FinanceEntry" },
+      "description": "Koleksi buku besar pemasukan & pengeluaran keuangan per outlet"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "KarsaPOS — Sistem Kasir, KDS, Stok & Keuangan Enterprise",
+  "description": "Aplikasi POS enterprise F&B terintegrasi dengan Kitchen Display System (KDS), resep bahan baku (BOM), manajemen stok otomatis, dan pembukuan keuangan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
