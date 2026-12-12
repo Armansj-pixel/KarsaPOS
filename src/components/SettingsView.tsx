@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, QrCode } from 'lucide-react';
+import { AlertTriangle, Check, CheckCircle2, Copy, QrCode } from 'lucide-react';
 import type { OutletProfile } from '../types/pos';
 import type { WorkspaceMode } from '../lib/store';
 import type { BorderPayMode } from '../utils/borderpay';
@@ -37,6 +37,12 @@ export function SettingsView({
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
   const [qrisStatus, setQrisStatus] = useState<{ configured: boolean; mode: BorderPayMode } | null>(null);
+  const [copiedWebhook, setCopiedWebhook] = useState(false);
+
+  const webhookUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/api/qris/webhook`
+      : '/api/qris/webhook';
 
   useEffect(() => {
     setName(outlet.name);
@@ -214,7 +220,7 @@ export function SettingsView({
         </div>
       </form>
 
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-2">
+      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <QrCode className="w-5 h-5 text-slate-700 shrink-0 mt-0.5" />
@@ -222,7 +228,7 @@ export function SettingsView({
               <h3 className="text-sm font-bold text-slate-900">Integrasi QRIS BorderPay</h3>
               <p className="text-xs text-slate-500 mt-1">
                 Kunci API disimpan aman di server melalui variabel lingkungan{' '}
-                <code className="font-mono-num text-slate-700">BORDERPAY_API_KEY</code> pada panel Secrets.
+                <code className="font-mono-num text-slate-700">BORDERPAY_API_KEY</code> pada panel Secrets atau Environment Variables.
               </p>
             </div>
           </div>
@@ -239,6 +245,26 @@ export function SettingsView({
               ? 'Terhubung (Live)'
               : 'Belum Dikonfigurasi'}
           </span>
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold text-slate-700">Endpoint Webhook BorderPay</p>
+            <p className="font-mono-num text-xs text-slate-600 truncate">{webhookUrl}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              void navigator.clipboard?.writeText(webhookUrl).then(() => {
+                setCopiedWebhook(true);
+                window.setTimeout(() => setCopiedWebhook(false), 2000);
+              });
+            }}
+            className="px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+          >
+            {copiedWebhook ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copiedWebhook ? 'Tersalin' : 'Salin URL Webhook'}</span>
+          </button>
         </div>
       </div>
 

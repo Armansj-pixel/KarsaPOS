@@ -280,7 +280,17 @@ async function startServer() {
     }
 
     const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
-    const rawRef = typeof body.reference_id === 'string' ? body.reference_id.trim() : '';
+    const nestedData =
+      body.data && typeof body.data === 'object' && !Array.isArray(body.data)
+        ? (body.data as Record<string, unknown>)
+        : null;
+    const rawRefCandidate =
+      typeof body.reference_id === 'string'
+        ? body.reference_id
+        : nestedData && typeof nestedData.reference_id === 'string'
+        ? nestedData.reference_id
+        : '';
+    const rawRef = rawRefCandidate.trim();
     if (!isValidReferenceId(rawRef)) {
       res.status(400).json({ error: 'reference_id tidak valid.' });
       return;
